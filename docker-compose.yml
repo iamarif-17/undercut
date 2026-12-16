@@ -1,0 +1,11 @@
+services:
+  api:
+    build: ./api
+    ports: ["8001:8000"]
+    volumes: ["cache:/cache"]
+  web:
+    build: ./web
+    ports: ["3001:3000"]
+    depends_on: [api]
+volumes:
+  cache:
